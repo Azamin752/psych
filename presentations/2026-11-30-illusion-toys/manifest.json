@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "entry": "index.html",
+  "title": "Z軸に広げる錯視表現 — 3Dプリンターと『錯視おもちゃ』",
+  "date": "2026-11-30",
+  "slideCount": 14,
+  "files": [
+    {
+      "path": "assets/media1.mp4",
+      "bytes": 6177308,
+      "sha256": "422d1b783caa25cc05acf0833750e3a30f2c63221358d51b3e686e4679467f89"
+    },
+    {
+      "path": "assets/media2.mp4",
+      "bytes": 22295000,
+      "sha256": "6f73e80aa03008e5819228eec6e4b516b04bc054541f94d225ee5639bbc8ef10"
+    },
+    {
+      "path": "assets/media3.mp4",
+      "bytes": 7268121,
+      "sha256": "236bf384490ecd2e733f412421f497876a53b99b0c4ab5fe2d3bb3dbade9f062"
+    },
+    {
+      "path": "assets/media4.mp4",
+      "bytes": 5966963,
+      "sha256": "95baff6be2963a57275dfae8ff8f7b7f8e9ecf4d268800d8be22e59b898e659f"
+    },
+    {
+      "path": "assets/media5.mp4",
+      "bytes": 5812032,
+      "sha256": "6dc135e10122933d01ff053b0f81bfb091bec40a2a85cff011807c4efbc32049"
+    },
+    {
+      "path": "assets/media6.mp4",
+      "bytes": 5666051,
+      "sha256": "a8f4bd7e287488ae101c77b88533d3bdf1a4dcfe3a40c17b593775f24146b85c"
+    },
+    {
+      "path": "assets/slide-01.png",
+      "bytes": 8593,
+      "sha256": "1a36f0663353505d2e2b5bc1a6b98d0d4795b81895f04b6de046485d616aea72"
+    },
+    {
+      "path": "assets/slide-02.png",
+      "bytes": 254349,
+      "sha256": "046f65d6517fcd7ee8cc909c794ea905483ffdc8ccd804319222f0ab626795b8"
+    },
+    {
+      "path": "assets/slide-03.png",
+      "bytes": 8593,
+      "sha256": "1a36f0663353505d2e2b5bc1a6b98d0d4795b81895f04b6de046485d616aea72"
+    },
+    {
+      "path": "assets/slide-04.png",
+      "bytes": 112055,
+      "sha256": "a8b37e562fcf91743b1250fa532e9b6ed647a17be578c5f9f7b221c56220e88e"
+    },
+    {
+      "path": "assets/slide-05.png",
+      "bytes": 8593,
+      "sha256": "1a36f0663353505d2e2b5bc1a6b98d0d4795b81895f04b6de046485d616aea72"
+    },
+    {
+      "path": "assets/slide-06.png",
+      "bytes": 630324,
+      "sha256": "0fe08020a73528bb110cb9ed340b363525e8ba52c711cbc419d8b4cf4ff2b22d"
+    },
+    {
+      "path": "assets/slide-07.png",
+      "bytes": 260054,
+      "sha256": "a1bd904c1c55f87c4db8df0842bfce3ea5a068d7c5b03779cca535fc14c65cfe"
+    },
+    {
+      "path": "assets/slide-08.png",
+      "bytes": 238619,
+      "sha256": "b6b2f696869b1b5b428901fd606eb8c3be9a0ee175520f0be5ee9a65aa82baf4"
+    },
+    {
+      "path": "assets/slide-09.png",
+      "bytes": 620753,
+      "sha256": "ee58ddc2c62f16a4b3b0b50faa5c3f4d629743ea41a4f7c76c787ac5cb58b0db"
+    },
+    {
+      "path": "assets/slide-10.png",
+      "bytes": 455364,
+      "sha256": "06308e3cd7ae596b7a488c8fd8e7adb826ee338f5432e91c658f6c6bb46eb630"
+    },
+    {
+      "path": "assets/slide-11.png",
+      "bytes": 8593,
+      "sha256": "1a36f0663353505d2e2b5bc1a6b98d0d4795b81895f04b6de046485d616aea72"
+    },
+    {
+      "path": "assets/slide-12.png",
+      "bytes": 206984,
+      "sha256": "eaac8bda9f076fc76ee8c96b770475d724101b20e5a9dea3642b11bf8a312078"
+    },
+    {
+      "path": "assets/slide-13.png",
+      "bytes": 1073420,
+      "sha256": "841f74a5fbedc1a03ec58cded7ea2eb0213845e65d59fdbf33ff40d7daf93a27"
+    },
+    {
+      "path": "assets/slide-14.png",
+      "bytes": 8593,
+      "sha256": "1a36f0663353505d2e2b5bc1a6b98d0d4795b81895f04b6de046485d616aea72"
+    },
+    {
+      "path": "index.html",
+      "bytes": 33109,
+      "sha256": "0fc4ec2eb02094561d03b928882773b1092c111e6c66bedb80f9373789415b43"
+    },
+    {
+      "path": "はじめに.txt",
+      "bytes": 1278,
+      "sha256": "398d78cccde5630d0da8619add38c735142728e644627027021c83020064da4c"
+    }
+  ]
+}
