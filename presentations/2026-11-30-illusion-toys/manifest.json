@@ -107,13 +107,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 33109,
-      "sha256": "0fc4ec2eb02094561d03b928882773b1092c111e6c66bedb80f9373789415b43"
+      "bytes": 33963,
+      "sha256": "364c176255910ec18a9ffbc2375b6a285b5f6748835e2c177d1607b29ab341f9"
     },
     {
       "path": "はじめに.txt",
-      "bytes": 1278,
-      "sha256": "398d78cccde5630d0da8619add38c735142728e644627027021c83020064da4c"
+      "bytes": 1430,
+      "sha256": "e33344ca379278cdd50ce68e1dc41e42c9f83e0ccac77bc6bc05c2a708ab63c5"
     }
   ]
 }

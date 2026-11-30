@@ -1,0 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap");
+/* fonts-v2: local textbook fonts first, open webfont only as fallback. */
+@font-face {
+  font-family: SlideUD;
+  src: local("UD Digi Kyokasho NK-R"), local("UD デジタル 教科書体 NK-R"), local("UD デジタル 教科書体 NK"), local("UD Digi Kyokasho NK");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: SlideUD;
+  src: local("UD Digi Kyokasho NK-B"), local("UD デジタル 教科書体 NK-B");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: SlideYu;
+  src: local("YuKyokashoYoko-Medium"), local("YuKyokasho Yoko Medium"), local("游教科書体 横用 ミディアム");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: SlideYu;
+  src: local("YuKyokashoYoko-Bold"), local("YuKyokasho Yoko Bold"), local("游教科書体 横用 ボールド");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+:root {
+  --slide-font: SlideUD, "UD デジタル 教科書体 NK", "UD Digi Kyokasho NK", "UD Digi Kyokasho NK-R", "UD デジタル 教科書体 NP", "UD Digi Kyokasho NP", "UD デジタル 教科書体 NP-R", "UD Digi Kyokasho NP-R", SlideYu, "YuKyokasho Yoko", "游教科書体 横用", "YuKyokasho", "游教科書体", "Klee One", "BIZ UDPGothic", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif;
+}
