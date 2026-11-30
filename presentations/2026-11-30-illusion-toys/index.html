@@ -45,7 +45,13 @@ function drawTypography(n){
  for(const line of textSlides[n]){
   const group=svgNode('g',{}), text=svgNode('text',{x:0,y:0,'xml:space':'preserve'});group.append(text);typography.append(group);
   const parts=[];
-  for(const r of line.runs){const span=svgNode('tspan',{'font-size':r.s,'font-weight':r.b?700:400,fill:r.c});span.textContent=r.t;text.append(span);parts.push({span,r});}
+  for(const r of line.runs){
+    const span=svgNode('tspan',{'font-size':r.s,'font-weight':r.b?700:400,fill:r.c});
+    // Reinforce only explicit bold runs, without changing glyph advances.
+    // This also preserves contrast when the fallback font has only Semibold.
+    if(r.b){span.setAttribute('stroke',r.c);span.setAttribute('stroke-width',r.s*.022);span.setAttribute('stroke-linejoin','round');span.setAttribute('paint-order','stroke fill');}
+    span.textContent=r.t;text.append(span);parts.push({span,r});
+  }
   const width=text.getComputedTextLength(), scale=Math.min(1,line.max/Math.max(width,1));
   const x=line.center?line.x-width*scale/2:line.x;group.setAttribute('transform',`translate(${x} ${line.y}) scale(${scale} 1)`);
   // One straight rule for each contiguous underlined range, even across mixed scripts.
