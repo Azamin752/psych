@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "documentType": "site-architecture-proposal",
+  "status": "deferred-design-not-implemented",
+  "recorded": "2026-11-30",
+  "scope": "心理学・錯視の研究、制作、発表、記事、実験用ツールを継続管理するGitHub Pages",
+  "goals": [
+    "AIと人間が同じ規則で追加・更新できる",
+    "簡素で視認性の高いホーム・カテゴリ一覧",
+    "個々のコンテンツの独立性と再利用性を両立",
+    "素材の由来・所属・使用箇所を追跡できる",
+    "重複ファイルと管理作業を減らす"
+  ],
+  "decisions": {
+    "existingContent": "既存の実験・デモのディレクトリ、URL、実験条件、JS/CSS、素材は無断で移動・変更しない。新構造は新規コンテンツから適用。上位のindexやナビゲーションで分類する。",
+    "sourceOfTruth": "各コンテンツのmanifestとギャラリー素材のメタデータを正本とし、一覧・索引・検索用データは生成物とする。",
+    "galleryOwnership": "独立して閲覧・再利用する価値のある画像、動画、図表はギャラリーのコレクションに所属させ、他コンテンツは参照する。表示用背景やUI部品、実験固有刺激、ライブラリ付属素材は原則として各系内に残す。",
+    "reuse": "共有素材は原則コピーせず参照。汎用機能やライブラリは明示したバージョンに固定し、既存の実験・発表に変更が波及しないようにする。オフライン配布時だけ参照素材・共通機能を同梱できるようにする。",
+    "styling": "ホーム・一覧・記事の見た目は簡素、実際の収録コンテンツから作ったサムネイルを使用。装飾目的の画像や詩的な文言は不要。刺激や実験画面にはサイト共通CSSを適用しない。",
+    "publication": "公開リポジトリに置くものはすべて公開され得る。未公開研究、参加者データ、個人情報、位置情報、無許諾素材、フォント本体等を入れない。非表示やnoindexはアクセス制限ではない。"
+  },
+  "proposedDirectories": {
+    "index.html": "ホーム、カテゴリ・新着への導線",
+    "articles/": "記事・研究ノート",
+    "demos/": "新規錯視・知覚デモ",
+    "experiments/": "新規実験・実験補助",
+    "presentations/": "発表資料。現在の既存構成を維持",
+    "projects/": "制作物・開発プロジェクト",
+    "gallery/index.html": "素材の横断一覧",
+    "gallery/catalog.json": "生成された素材索引",
+    "gallery/collections/YYYY-MM-DD-slug/": "由来・テーマ別素材群",
+    "gallery/editor/": "素材管理エディタ（公開用エディタと管理用処理の分離を検討）",
+    "shared/": "意図的に共用するバージョン付き機能・スタイル・フォント設定",
+    "_system/": "設計・スキーマ・生成/検査ツール等",
+    "AGENTS.md": "AI向けの運用規則（実装時に作成）"
+  },
+  "contentModel": {
+    "naming": {
+      "articleOrPresentation": "YYYY-MM-DD-slug",
+      "ongoingDemoOrProject": "lowercase-kebab-case",
+      "entry": "index.html",
+      "metadata": "manifest.json",
+      "articleSource": "article.md",
+      "thumbnail": "thumbnail.webp"
+    },
+    "manifestProposedFields": [
+      "schemaVersion",
+      "id",
+      "title",
+      "subtitle",
+      "type",
+      "description",
+      "created",
+      "updated",
+      "tags",
+      "entry",
+      "thumbnail",
+      "status",
+      "collections",
+      "assetReferences",
+      "relatedContent",
+      "dependencies"
+    ],
+    "statusValues": [
+      "draft",
+      "published",
+      "archived"
+    ],
+    "legacy": "現在のpresentations/catalog.jsonと各manifestのversion:1は移行設計なしに変更しない。互換アダプタを検討する。",
+    "relations": "カテゴリによる縦の分類と、安定したID・タグ・明示的関連付けによるテーマ横断の導線を両方用意する。"
+  },
+  "galleryModel": {
+    "collectionDirectory": "gallery/collections/YYYY-MM-DD-slug/",
+    "collectionMetadata": "collection.json",
+    "collectionFields": [
+      "id",
+      "title",
+      "description",
+      "created",
+      "updated",
+      "tags",
+      "originContentIds",
+      "relatedContentIds"
+    ],
+    "assetNaming": {
+      "image": "image-001.<ext>",
+      "video": "video-001.<ext>",
+      "thumbnail": "thumbnails/<asset-stem>.webp"
+    },
+    "identity": "コレクションID＋種別＋番号。番号は一度割り当てたら再利用・振り直ししない。拡張子は索引で解決し、IDを安定させる。欠番を許容する。",
+    "metadata": {
+      "preferred": "XMP（ExifToolによる書き込み・抽出を候補とする）。JPEG/PNG/WebP/MP4等の対応状況は実装前に形式別に検証する。",
+      "fallback": "埋め込み非対応または実験原本のビット単位保存が必要な場合は同名のJSONサイドカーを使用。優先順位・矛盾検出を仕様化する。",
+      "fields": [
+        "identifier",
+        "title",
+        "description",
+        "creator",
+        "dateCreated",
+        "subject/tags",
+        "rights",
+        "collectionId",
+        "originContentId",
+        "source",
+        "experimentalConditions"
+      ],
+      "derivedFields": [
+        "format",
+        "width",
+        "height",
+        "duration",
+        "frameRate",
+        "byteSize",
+        "sha256",
+        "thumbnailPath",
+        "usage"
+      ],
+      "privacy": "公開前に位置情報・個人情報等の不要なメタデータを検出し除去する。実験原本の改変が許されない場合は原本を公開領域に入れず別管理する。"
+    },
+    "indexGeneration": "ディレクトリ走査とメタデータ抽出で軽量JSON索引を生成。ブラウザは索引のみ取得し、画像・動画は必要なときに遅延読み込み。使用箇所は各コンテンツの明示的参照情報から逆引きし、可能な範囲で静的検査も行う。",
+    "apiProposed": {
+      "javascript": [
+        "const media = await Gallery.open('2026-11-30-illusion-toys')",
+        "media.image(1)",
+        "media.video(2)",
+        "media.info('image', 1)",
+        "media.list('video')",
+        "media.list()"
+      ],
+      "html": [
+        "<img data-gallery=\"2026-11-30-illusion-toys\" data-image=\"1\">",
+        "<video data-gallery=\"2026-11-30-illusion-toys\" data-video=\"2\" controls></video>"
+      ],
+      "notes": "固定されたコレクションIDと番号で呼び出す。拡張子・パス解決は共通ライブラリ。実験は開始前に必要素材をプリロードし、ネットワークに依存するタイミングを排除する。"
+    },
+    "editorFeatures": [
+      "ファイル・フォルダ取り込み",
+      "画像・動画プレビュー",
+      "XMP/サイドカー閲覧・編集・一括編集",
+      "ファイル名と永続番号の自動割り当て",
+      "技術情報の自動取得",
+      "サムネイル生成",
+      "ハッシュによる重複検出",
+      "参照コードとURLのコピー",
+      "使用箇所・関連コンテンツの確認",
+      "公開前のプライバシー確認",
+      "GitHub登録用ファイルの生成"
+    ],
+    "galleryUI": [
+      "コレクション単位の表示",
+      "画像・動画の切り替え",
+      "日付・タグ・種別・所属・キーワードによる検索/絞り込み",
+      "サムネイル",
+      "素材詳細・由来・利用条件・使用箇所",
+      "参照コード・URLのコピー",
+      "所属および関連コンテンツへのリンク"
+    ]
+  },
+  "mediaFormats": {
+    "photographs": "JPEG/WebP",
+    "stimuli": "PNG/SVGまたは必要に応じて原形式",
+    "diagrams": "SVG/PNG",
+    "video": "MP4 H.264、必要時AAC、faststart候補",
+    "thumbnail": "WebP",
+    "fonts": "UDデジタル教科書体 NK優先のローカル参照CSS。未導入端末の代替フォントを指定。ライセンス未確認のフォント本体は配布しない。",
+    "fidelity": "錯視刺激の色、形、輪郭、動画の時間特性を損なう圧縮・変換を避ける。必要なら検証の上で原形式を維持。"
+  },
+  "ui": {
+    "home": [
+      "実素材のサムネイル付きカテゴリ導線",
+      "カテゴリが扱う内容を簡潔に表示",
+      "新着・更新",
+      "ギャラリーへの導線"
+    ],
+    "category": [
+      "サムネイル・タイトル・説明・日付",
+      "必要に応じて一覧/グリッド切り替え",
+      "カテゴリ内検索"
+    ],
+    "content": [
+      "関連コンテンツへのリンク",
+      "素材コレクションへのリンク",
+      "実験・デモの表示を妨げない"
+    ],
+    "accessibility": [
+      "レスポンシブ",
+      "キーボード操作",
+      "明瞭なリンク",
+      "適切な代替テキスト",
+      "動画は必要時読み込み"
+    ]
+  },
+  "proposedTools": [
+    "create-content: 雛形生成",
+    "build-catalog: コンテンツ一覧収集",
+    "build-gallery: 素材索引生成",
+    "generate-thumbnails: サムネイル生成",
+    "find-assets: 素材検索",
+    "check-duplicates: 重複検出",
+    "validate: スキーマ・参照・命名・リンク検証",
+    "convert-pptx: HTML発表変換",
+    "check-usage: 素材や共有機能の逆引き",
+    "export-content: オフライン用の依存素材同梱"
+  ],
+  "aiRules": [
+    "作業前に設計規則と対象フォルダの仕様を確認",
+    "対象系以外のコード・データを変更しない",
+    "既存URL・実験条件を保全",
+    "新規登録前に既存素材・共通機能を検索",
+    "ID・番号の安定性を守る",
+    "メタデータとサムネイルを登録",
+    "生成済み一覧を手で重複編集しない",
+    "簡素で内容中心のUI",
+    "未実施・失敗テストの対象・原因・影響・対応を報告"
+  ],
+  "implementationOrder": [
+    "現状の構成を再確認し、既存URLと実験を維持する互換方針を確定",
+    "素材ID、コレクション、XMP/サイドカーとコンテンツmanifestのスキーマを確定",
+    "素材の書き込み・抽出を形式別に検証",
+    "索引収集・検証と共通参照ライブラリを作成",
+    "ホーム・カテゴリ・ギャラリーを自動生成",
+    "素材管理エディタを作成",
+    "公開前チェック、CI/Pagesビルド、オフライン出力を整備",
+    "必要に応じて既存素材を個別に移行（無断移動しない）"
+  ],
+  "openQuestions": [
+    "XMP独自名前空間・対応形式・サイドカー優先順位",
+    "コレクションの命名と複数コンテンツからの参照の厳密な仕様",
+    "エディタの実行環境（ローカルアプリ/ブラウザUIと安全な書き込み処理）",
+    "GitHubへのバイナリ直接転送手段",
+    "GitHub Actionsでの生成方式・既存Pages設定との互換性",
+    "公開可能素材と非公開原本の分離・権利確認",
+    "共通コードのバージョン管理・エクスポート方法"
+  ],
+  "currentState": {
+    "presentation": "2026-11-30の発表資料は現行の独立したフォルダ形式で公開済み。今回の設計メモ作成では移動・変換しない。",
+    "implementation": "このJSONは将来の再開用。ここに記載した新規構成やエディタ等はまだ実装・検証していない。"
+  }
+}
