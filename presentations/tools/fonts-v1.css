@@ -1,0 +1,18 @@
+/* Version 1: copy this stylesheet into the individual deck's assets directory. */
+@font-face {
+  font-family: SlideUD;
+  src: local("UD Digi Kyokasho NK-R"), local("UD デジタル 教科書体 NK-R"), local("UD デジタル 教科書体 NK"), local("UD Digi Kyokasho NK");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: SlideUD;
+  src: local("UD Digi Kyokasho NK-B"), local("UD デジタル 教科書体 NK-B");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --slide-font: SlideUD, "UD デジタル 教科書体 NK", "UD Digi Kyokasho NK", "UD デジタル 教科書体 NP-R", "BIZ UDPGothic", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif;
+}

@@ -1,0 +1,52 @@
+# 発表資料の管理
+
+このフォルダは発表資料専用。既存の実験・デモ、ルートの style.css、lib/、image/ には触れない。
+
+## 構造
+
+```text
+presentations/
+  index.html
+  index.js
+  catalog.json
+  README.md
+  tools/
+    register.py
+    fonts-v1.css
+  YYYY-MM-DD-short-name/
+    index.html
+    manifest.json
+    assets/
+      slide-01.png
+      media1.mp4
+      fonts.css       # 必要に応じてプリセットのコピー
+```
+
+発表ごとに独立。実行時に他の発表や tools/ に依存しない。フォルダ単位でコピー・移動しても動くように、相対パスで記述する。
+
+## 変換方針
+
+- 元のPPTXは公開用フォルダに入れない。変換済みHTML・画像・動画のみ。
+- 背景や図形：PNG（16:9のスライドなら1920×1080を目安）。写真だけならJPEG/WebP可。
+- 動画：MP4（H.264 / AAC、または音声なし）、faststart推奨。動画は再生するスライドに限って読み込む。錯視の色・形・時間変化を損なう圧縮は避ける。
+- 単一ファイル25MB未満を目安とする。100MB以上はGitに入れない。
+- フォント：UDデジタル教科書体 NKを優先。tools/fonts-v1.cssを各発表のassetsにコピーするかインライン化。文字はブラウザで描画し、下線は文字列全体を一本の線で表す。UDがインストールされていない端末では代替フォントになる。商用フォント本体は再配布しない。
+- Web埋め込み：HTTPSを使用。iframeを禁止するサイトには別タブで開くリンクを用意する。
+- 画面操作：左右キー・Space・全画面。動画やiframe内での操作とスライド送りが競合しないこと。
+- 公開リポジトリであるため、氏名・写真・第三者の著作物・未公開研究・個人情報を含む資料は公開の可否を事前に確認する。
+
+## 追加ツール
+
+Python 3.9+（標準ライブラリのみ）。変換済みのHTML資料のフォルダまたはZIPを取り込み、ファイル構成・サイズ・参照先を検査し、manifestと一覧を更新する。PPTXからHTMLへの変換やGitHubへの送信は別工程。
+
+リポジトリのローカルコピーで実行する：
+
+```sh
+python presentations/tools/register.py --source path/to/deck.zip --date YYYY-MM-DD --slug short-name --title "発表題目" --description "ゼミ発表"
+```
+
+既存の発表フォルダは上書きしない。catalog.jsonとmanifest.jsonは本体と同じコミットで追加する。ホームのindex.htmlは新しい発表の追加ごとに編集する必要はない。
+
+公開前に、全スライドのレイアウト、実フォント、下線、全動画の再生、Web埋め込み、キーボード操作、スマホでの表示を確認。GitHub PagesのActionsでデプロイ結果を確認する。
+
+2026-11-30資料は個別フォルダをアップロードすれば一覧から開ける。manifest.jsonが配置されるまでは準備中と表示する。
