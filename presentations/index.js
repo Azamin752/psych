@@ -14,6 +14,7 @@
     row.append(date);
     const title = make("p", "", "label");
     let ready = false;
+    let scroll = false;
     // A missing manifest means the deck has not yet been uploaded.
     try {
       const r = await fetch(item.folder + "/manifest.json", {cache:"no-cache"});
@@ -21,12 +22,22 @@
         const m = await r.json();
         ready = m.version === 1 && m.entry === "index.html" &&
                 m.date === item.date && m.title === item.title;
+        scroll = ready && Array.isArray(m.views) && m.views.includes("scroll");
       }
     } catch {}
     if (ready) {
       const a = make("a", item.title);
       a.href = item.folder + "/index.html";
       title.append(a);
+      if (scroll) {
+        const modes = make("p", "", "meta");
+        const reading = make("a", "スクロール表示");
+        reading.href = item.folder + "/index.html?view=scroll";
+        const presenting = make("a", "発表モード");
+        presenting.href = item.folder + "/index.html?view=slides";
+        modes.append(reading, document.createTextNode("　|　"), presenting);
+        title.append(modes);
+      }
     } else {
       title.textContent = item.title;
       title.append(make("span", "（準備中）", "meta"));

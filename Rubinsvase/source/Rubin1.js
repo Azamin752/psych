@@ -1,6 +1,6 @@
 let angle
 function setup() {
-  createCanvas(600, 600);
+  createCanvas(600, 600).parent('rubin-canvas');
   
 dotmap =[
 [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
@@ -61,6 +61,8 @@ dotmap =[
   
   dot_width = width/dot_num_x
   dot_height = width/dot_num_y
+  // Static stimulus: draw once rather than allocating graphics every frame.
+  noLoop();
 }
 
 function draw() {
@@ -93,9 +95,12 @@ function inyo_step(){
   let size = 255
   
   let g = createGraphics(size,size);
-  g.beginClip();
-  g.circle(size/2,size/2,size);
-  g.endClip();
+  // Canvas 2D clipping also works with the repository's p5.js 1.4.2.
+  const ctx = g.drawingContext;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(size/2,size/2,size/2,0,Math.PI*2);
+  ctx.clip();
   
   for(let i=0;i<=size;i++){
     if(i<size/2){
@@ -105,6 +110,7 @@ function inyo_step(){
     }
     g.line(0,i,size,i)
   }
+  ctx.restore();
   return g
 }
 
@@ -113,14 +119,18 @@ function inyo_shade(){
   let size = 255
   
   let g = createGraphics(size,size);
-  g.beginClip();
-  g.circle(size/2,size/2,size);
-  g.endClip();
+  // Canvas 2D clipping also works with the repository's p5.js 1.4.2.
+  const ctx = g.drawingContext;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(size/2,size/2,size/2,0,Math.PI*2);
+  ctx.clip();
   
   for(let i=0;i<=size;i++){
     g.stroke(i)
     g.line(0,i,size,i)
   }
+  ctx.restore();
   return g
 }
 
