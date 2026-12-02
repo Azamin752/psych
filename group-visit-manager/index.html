@@ -13,6 +13,8 @@ a:focus-visible{outline:2px solid #174d89;outline-offset:4px}
 nav,footer{font-size:.92rem}
 h1{font-size:clamp(1.5rem,4vw,2rem);line-height:1.4;margin:24px 0 10px}
 p{margin:8px 0 16px}
+.workflow{max-width:43em;padding-left:1.5em}
+.workflow li{margin:8px 0;padding-left:.2em}
 section{margin-top:24px;padding:20px 0 24px;border-block:1px solid #ddd}
 h2{font-size:1.2rem;margin:0}
 .download{display:inline-block;padding:9px 16px;border-radius:4px;background:#174d89;color:#fff;text-decoration:none}
@@ -26,7 +28,12 @@ footer{margin-top:20px;color:#555}
 <nav aria-label="現在地"><a href="../#group-visit-manager">福井の心理学物置き</a> / 実験・実験用ツール</nav>
 <main>
 <h1>グループ間訪問管理ツール</h1>
-<p>訪問できる班の回答をもとに、前半・後半の訪問先と補欠を割り当てます。欠席を反映して、クラス別の当日指示表をExcelに出力できます。</p>
+<p>各班が前半・後半で「訪問する側」と「受け入れる側」を交代する授業・実習向けのWindowsアプリです。複数のクラスをまたいで、誰がいつどの班へ行くかを決めます。</p>
+<ol class="workflow">
+<li><strong>回答を集める</strong>　参加者に「どの班を訪問できますか」と尋ねるフォームをTallyで作れます。既存のTallyフォームや、CSV・Excelにまとめた回答も取り込めます。</li>
+<li><strong>訪問先を決める</strong>　自分の班が受け入れをする時間帯と重ならないよう、本人が「訪問可」と答えた他クラスの班に割り当てます。各班の必要人数をできるだけ満たします。</li>
+<li><strong>当日の指示を出す</strong>　欠席で空いた枠は補欠での交代を試し、必要なら全体を再計算します。誰をどの班へ送るか、補欠は誰か、どの班に何人足りないかを、クラス別のExcel指示表で確認できます。</li>
+</ol>
 <section id="downloads" data-version="0.8.10">
 <h2>Windows版のダウンロード</h2>
 <p>Windows 64ビット用 · v0.8.10</p>
